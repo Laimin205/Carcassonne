@@ -59,16 +59,16 @@ class GameObjectManager:
 
     @classmethod
     def spread_group(cls, obj):
-        adjacent = set(obj.get_adjacent_groups())
-        if len(adjacent) == 0:
+        adj_groups = set(obj.get_adjacent_groups())
+        if len(adj_groups) == 0:
             return
 
-        new_group_id = min(adjacent)
-        obj.set_group_id(new_group_id)
+        new_group_id = min(adj_groups)
 
-        if len(adjacent) == 1 or new_group_id == obj.get_group_id():
+        if len(adj_groups) == 1 or new_group_id == obj.get_group_id():
             obj.set_group_id(new_group_id)
             return
+        obj.set_group_id(new_group_id)
 
-        for obj_id in adjacent:
+        for obj_id in obj.get_obj_binding():
             cls.spread_group(cls.objects_list[obj_id])

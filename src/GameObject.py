@@ -17,9 +17,7 @@ class GameObject:
         self._status = "placed" # placed -> all_adjacent -> finished
 
     def __repr__(self):
-        temp = []
-        for obj in self._bind_to_object:
-            temp.append(obj.get_id())
+        temp = self.get_adjacent_id()
         return f"id: {self._id}, group: {self._group_id}, pos: ({self._x_pos}, {self._y_pos}), connects_to: {self._connect_to_grid}, binds with: {temp}"
 
     def get_pos(self):
@@ -44,6 +42,12 @@ class GameObject:
         temp = []
         for obj in self._bind_to_object:
             temp.append(obj.get_group_id())
+        return temp
+
+    def get_adjacent_id(self):
+        temp = []
+        for obj in self._bind_to_object:
+            temp.append(obj.get_id())
         return temp
 
     def bind_object(self, other):
