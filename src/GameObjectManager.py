@@ -7,7 +7,6 @@
 """
 
 from src.Road import Road
-from pprint import pprint
 
 class GameObjectManager:
     objects_list = []
@@ -40,28 +39,36 @@ class GameObjectManager:
         for obj in cls.to_be_updated:
             pos = obj.get_pos()
 
-            for adjacent_pos in obj.get_connections():
+            for adjacent_pos in obj.get_grid_connection():
 
                 if adjacent_pos not in cls.objects_grid:
                     continue
 
                 for adjacent_obj in cls.objects_grid[adjacent_pos]:
-                    if pos in adjacent_obj.get_connections():
-                        obj.connect_object(adjacent_obj)
-                        adjacent_obj.connect_object(obj)
+                    if pos in adjacent_obj.get_grid_connection():
+                        obj.bind_object(adjacent_obj)
+                        adjacent_obj.bind_object(obj)
 
             if pos not in cls.objects_grid:
                 cls.objects_grid[pos] = []
             cls.objects_grid[pos].append(obj)
 
-        cls.spread_owning()
+            cls.spread_group(obj)
+
         cls.to_be_updated = []
 
-        if cls.cnt >= 5:
-            pprint(cls.objects_grid)
-            pprint(cls.objects_list)
-
     @classmethod
-    def spread_owning(cls):
-        for obj in cls.to_be_updated:
-            ...
+    def spread_group(cls, obj):
+        adjacent = set(obj.get_adjacent_groups())
+        if len(adjacent) == 0:
+            return
+
+        new_group_id = min(adjacent)
+        obj.set_group_id(new_group_id)
+
+        if len(adjacent) == 1 or new_group_id == obj.get_group_id():
+            obj.set_group_id(new_group_id)
+            return
+
+        for obj_id in adjacent:
+            cls.spread_group(cls.objects_list[obj_id])
