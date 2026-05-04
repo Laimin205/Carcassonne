@@ -14,11 +14,11 @@ class GameObject:
         self._y_pos = y_pos
         self._connect_to_grid = []
         self._bind_to_object = []
-        self._status = "placed" # placed -> all_adjacent -> finished
+        self._status = "placed" # placed -> fully_connected -> finished
 
     def __repr__(self):
         temp = self.get_adjacent_id()
-        return f"id: {self._id}, group: {self._group_id}, pos: ({self._x_pos}, {self._y_pos}), connects_to: {self._connect_to_grid}, binds with: {temp}"
+        return f"id: {self._id}, status: {self._status}, group: {self._group_id}, pos: ({self._x_pos}, {self._y_pos}), connects_to: {self._connect_to_grid}, binds with: {temp}"
 
     def get_pos(self):
         return self._x_pos, self._y_pos
@@ -52,3 +52,19 @@ class GameObject:
 
     def bind_object(self, other):
         self._bind_to_object.append(other)
+
+    def update_status(self):
+        if self._status != "placed":
+            print(f"{self._id} {self.get_pos()} fully_connected or finished")
+            return True
+
+        if len(self._bind_to_object) == len(self._connect_to_grid):
+            self._status = "fully_connected"
+            print(f"{self._id} {self.get_pos()} fully_connected")
+            return True
+
+        print(f"{self._id} {self.get_pos()} placed")
+        return False
+
+    def set_status(self, status = "finished"):
+        self._status = status

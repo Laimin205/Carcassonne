@@ -5,6 +5,7 @@
 
 Выставление мипла?
 """
+from pygame.display import update
 
 from src.Road import Road
 
@@ -55,8 +56,6 @@ class GameObjectManager:
 
             cls.spread_group(obj)
 
-        cls.to_be_updated = []
-
     @classmethod
     def spread_group(cls, obj):
         adj_groups = set(obj.get_adjacent_groups())
@@ -70,5 +69,40 @@ class GameObjectManager:
             return
         obj.set_group_id(new_group_id)
 
-        for obj_id in obj.get_obj_binding():
-            cls.spread_group(cls.objects_list[obj_id])
+        for obj in obj.get_obj_binding():
+            cls.spread_group(obj)
+
+    @classmethod
+    def check_finished(cls):
+        for obj in cls.to_be_updated:
+            cls.update_status_via_dfs(obj, set())
+
+        cls.to_be_updated = []
+
+    @classmethod
+    def update_status_via_dfs(cls, obj, used):
+        if obj.get_id() in used:
+            return
+
+        used.add(obj.get_id())
+        everything_is_fully_connected = obj.update_status()
+
+        for adjacent_obj in obj.get_obj_binding():
+            if not adjacent_obj.update_status():
+                everything_is_fully_connected = False
+            cls.update_status_via_dfs(adjacent_obj, used)
+
+        if everything_is_fully_connected:
+            cls.set_finished_via_dfs(obj, set())
+
+
+    @classmethod
+    def set_finished_via_dfs(cls, obj, used):
+        if obj.get_id() in used:
+            return
+
+        used.add(obj.get_id())
+        obj.set_status()
+
+        for adjacent_obj in obj.get_obj_binding():
+            cls.set_finished_via_dfs(adjacent_obj, used)

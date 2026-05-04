@@ -21,6 +21,7 @@ while True:
             # pprint(GameObjectManager.objects_list)
 
     # 2 - обновление логики и параметров
+    GameObjectManager.check_finished()
 
     # добавить сущность -> сначала на дорогах
     # создание сущностей из расположенного тайла
