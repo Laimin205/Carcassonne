@@ -3,114 +3,133 @@
     "asset_x": 0,
     "asset_y": 0,
     "sides": ["city", "city", "road", "city"],
+    "roads": [[8]],
     "count": 3
   },
   {
     "asset_x": 3,
     "asset_y": 0,
     "sides": ["city", "field", "field", "city"],
+    "roads": [],
     "count": 5
   },
   {
     "asset_x": 8,
     "asset_y": 0,
     "sides": ["city", "road", "road", "city"],
+    "roads": [[5, 8]],
     "count": 5
   },
   {
     "asset_x": 13,
     "asset_y": 0,
     "sides": ["field", "city", "field", "city"],
+    "roads": [],
     "count": 3
   },
   {
     "asset_x": 1,
     "asset_y": 1,
     "sides": ["city", "field", "field", "city"],
+    "roads": [],
     "count": 2
   },
   {
     "asset_x": 2,
     "asset_y": 1,
     "sides": ["city", "field", "city", "field"],
+    "roads": [],
     "count": 3
   },
   {
     "asset_x": 6,
     "asset_y": 1,
     "sides": ["city", "field", "field", "field"],
+    "roads": [],
     "count": 5
   },
   {
     "asset_x": 11,
     "asset_y": 1,
     "sides": ["city", "field", "road", "road"],
+    "roads": [[8, 11]],
     "count": 3
   },
   {
     "asset_x": 14,
     "asset_y": 1,
     "sides": ["city", "road", "road", "field"],
+    "roads": [[5, 8]],
     "count": 3
   },
   {
     "asset_x": 0,
     "asset_y": 2,
     "sides": ["city", "road", "road", "road"],
+    "roads": [[5], [8], [11]],
     "count": 3
   },
   {
     "asset_x": 3,
     "asset_y": 2,
     "sides": ["city", "road", "field", "road"],
+    "roads": [[5, 11]],
     "count": 3
   },
   {
     "asset_x": 13,
     "asset_y": 2,
     "sides": ["road", "field", "road", "field"],
+    "roads": [[2, 8]],
     "count": 8
   },
   {
     "asset_x": 1,
     "asset_y": 3,
     "sides": ["field", "field", "road", "road"],
+    "roads": [[8, 11]],
     "count": 9
   },
   {
     "asset_x": 8,
     "asset_y": 3,
     "sides": ["field", "road", "road", "road"],
+    "roads": [[5], [8], [11]],
     "count": 4
   },
   {
     "asset_x": 12,
     "asset_y": 3,
     "sides": ["road", "road", "road", "road"],
+    "roads": [[2], [5], [8], [11]],
     "count": 1
   },
   {
     "asset_x": 13,
     "asset_y": 3,
     "sides": ["field", "field", "field", "field"],
+    "roads": [],
     "count": 4
   },
   {
     "asset_x": 1,
     "asset_y": 4,
     "sides": ["field", "field", "road", "field"],
+    "roads": [[8]],
     "count": 2
   },
   {
     "asset_x": 3,
     "asset_y": 4,
     "sides": ["city", "city", "city", "city"],
+    "roads": [],
     "count": 1
   },
   {
     "asset_x": 4,
     "asset_y": 4,
     "sides": ["city", "city", "field", "city"],
+    "roads": [],
     "count": 4
   }
 ]

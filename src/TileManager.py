@@ -53,7 +53,8 @@ class TileManager:
 
         shuffle(self._tiles)
         initial_one = Tile({'asset_x': 3, 'asset_y': 2,
-                            'sides': ['city', 'road', 'field', 'road']},
+                            'sides': ['city', 'road', 'field', 'road'],
+                            'roads': [[5, 11]]},
                            self._tiles_image)
         initial_one.set_pos((0, 0))
         self._grid[(0, 0)] = initial_one

@@ -1,0 +1,37 @@
+"""
+Заготовка под дороги, города и монастыри
+
+Хранит инфу про присоединения, id, наличие человека, щита, ресурса
+
+
+"""
+
+class GameObject:
+    def __init__(self, obj_id, x_pos, y_pos):
+        self._id = obj_id
+        self._group_id = obj_id
+        self._x_pos = x_pos
+        self._y_pos = y_pos
+        self._connect_to_grid = []
+        self._bind_to_object = []
+
+    def __repr__(self):
+        temp = []
+        for obj in self._bind_to_object:
+            temp.append(obj.get_id())
+        return f"id: {self._id}, group: {self._group_id}, pos: ({self._x_pos}, {self._y_pos}), connects_to: {self._connect_to_grid}, binds with: {temp}"
+
+    def get_pos(self):
+        return self._x_pos, self._y_pos
+
+    def get_id(self):
+        return self._id
+
+    def set_group_id(self, new_id):
+        self._group_id = new_id
+
+    def get_connections(self):
+        return self._connect_to_grid
+
+    def connect_object(self, other):
+        self._bind_to_object.append(other)

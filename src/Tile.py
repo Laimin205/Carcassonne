@@ -13,6 +13,7 @@ Tile.py
 import pygame as pg
 
 from settings import TILE_SIZE
+from src.GameObjectManager import GameObjectManager
 
 
 class Tile:
@@ -49,6 +50,7 @@ class Tile:
         self._y_pos = y_pos
         self._rotation = 0
         self._sides = list(data["sides"])
+        self._roads = list(data["roads"])
         self._status = "bag" # "bag", "hold", "placed"
 
     def draw(self, window):
@@ -94,6 +96,11 @@ class Tile:
         self._x_pos = x
         self._y_pos = y
         self._status = "placed"
+        GameObjectManager.create_objects_from_tile(self)
+        GameObjectManager.bind_new_objects()
+
+    def get_pos(self):
+        return self._x_pos, self._y_pos
 
     def rotate(self):
         """
@@ -137,3 +144,8 @@ class Tile:
             str: тип левой стороны тайла
         """
         return self._sides[3]
+
+    def get_roads(self):
+        delta = (self._rotation // 90) * 3
+        self._roads = [[(i - delta + 12) % 12 for i in obj] for obj in self._roads]
+        return self._roads
