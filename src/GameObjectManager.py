@@ -7,6 +7,7 @@
 """
 
 from src.Road import Road
+from src.City import City
 
 class GameObjectManager:
     objects_list = []
@@ -29,7 +30,12 @@ class GameObjectManager:
         cls.objects_list += cls.to_be_updated
 
     @classmethod
-    def create_cities(cls, tile): ...
+    def create_cities(cls, tile):
+        x, y = tile.get_pos()
+        for connections in tile.get_cities():
+            cls.to_be_updated.append(City(cls.cnt, x, y, connections))
+            cls.cnt += 1
+        cls.objects_list += cls.to_be_updated
 
     @classmethod
     def create_monasteries(cls, tile): ...

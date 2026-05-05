@@ -51,6 +51,7 @@ class Tile:
         self._rotation = 0
         self._sides = list(data["sides"])
         self._roads = list(data["roads"])
+        self._cities = list(data["cities"])
         self._status = "bag" # "bag", "hold", "placed"
 
     def draw(self, window):
@@ -149,3 +150,8 @@ class Tile:
         delta = (self._rotation // 90) * 3
         self._roads = [[(i - delta + 12) % 12 for i in obj] for obj in self._roads]
         return self._roads
+
+    def get_cities(self):
+        delta = (self._rotation // 90) * 3
+        self._cities = [[(i - delta + 12) % 12 for i in obj] for obj in self._cities]
+        return self._cities

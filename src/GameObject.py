@@ -7,14 +7,27 @@
 """
 
 class GameObject:
-    def __init__(self, obj_id, x_pos, y_pos):
+    def __init__(self, obj_id, x_pos, y_pos, connects_to):
         self._id = obj_id
         self._group_id = obj_id
         self._x_pos = x_pos
         self._y_pos = y_pos
         self._connect_to_grid = []
         self._bind_to_object = []
-        self._status = "placed" # placed -> fully_connected -> finished
+        self._status = "placed" # placed -> fully-connected -> finished
+
+        self.create_from_list(connects_to)
+
+    def create_from_list(self, connects_to):
+        for side in connects_to:
+            if side == 2:
+                self._connect_to_grid.append((self._x_pos, self._y_pos - 1))
+            elif side == 5:
+                self._connect_to_grid.append((self._x_pos + 1, self._y_pos))
+            elif side == 8:
+                self._connect_to_grid.append((self._x_pos, self._y_pos + 1))
+            elif side == 11:
+                self._connect_to_grid.append((self._x_pos - 1, self._y_pos))
 
     def __repr__(self):
         temp = self.get_adjacent_id()
