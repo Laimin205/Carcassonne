@@ -10,6 +10,7 @@ GameObject.py
     отслеживание состояния объекта
 """
 
+from typing import Self
 
 class GameObject:
     """
@@ -30,7 +31,8 @@ class GameObject:
             - finished - с соседями образуют завершенную игровую структуру
     """
 
-    def __init__(self, obj_id, x_pos, y_pos, connects_to):
+    def __init__(self, obj_id: int, x_pos: int, y_pos: int,
+                 connects_to: list[int]) -> None:
         """
         Инициализирует игровой объект
 
@@ -43,17 +45,17 @@ class GameObject:
             connects_to (list[int]): список направлений соединений
         """
 
-        self._id = obj_id
-        self._group_id = obj_id
-        self._x_pos = x_pos
-        self._y_pos = y_pos
-        self._connect_to_grid = []
-        self._bind_to_object = []
-        self._status = "placed" # placed -> fully-connected -> finished
+        self._id: int = obj_id
+        self._group_id: int = obj_id
+        self._x_pos: int = x_pos
+        self._y_pos: int = y_pos
+        self._connect_to_grid: list[tuple[int, int]] = []
+        self._bind_to_object: list[GameObject] = []
+        self._status: str = "placed" # placed -> fully-connected -> finished
 
         self.create_from_list(connects_to)
 
-    def create_from_list(self, connects_to):
+    def create_from_list(self, connects_to: list[int]) -> None:
         """
         Формирует список соединений с соседними клетками
 
@@ -72,33 +74,33 @@ class GameObject:
             elif side == 11:
                 self._connect_to_grid.append((self._x_pos - 1, self._y_pos))
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         temp = self.get_adjacent_id()
         return f"id: {self._id}, status: {self._status}, group: {self._group_id}, pos: ({self._x_pos}, {self._y_pos}), connects_to: {self._connect_to_grid}, binds with: {temp}"
 
     @property
-    def pos(self):
+    def pos(self) -> tuple[int, int]:
         return self._x_pos, self._y_pos
 
     @pos.setter
-    def pos(self, new_pos):
+    def pos(self, new_pos: tuple[int, int]) -> None:
         x, y = new_pos
         self._x_pos = x
         self._y_pos = y
 
     @property
-    def id(self):
+    def id(self) -> int:
         return self._id
 
     @property
-    def group_id(self):
+    def group_id(self) -> int:
         return self._group_id
 
     @group_id.setter
-    def group_id(self, new_group_id):
+    def group_id(self, new_group_id: int) -> None:
         self._group_id = new_group_id
 
-    def get_grid_connection(self):
+    def get_grid_connection(self) -> list[tuple[int, int]]:
         """
         Возвращает список координат, с которыми связан объект
 
@@ -107,7 +109,7 @@ class GameObject:
         """
         return self._connect_to_grid
 
-    def get_obj_binding(self):
+    def get_obj_binding(self) -> list[Self]:
         """
         Возвращает список связанных игровых объектов
 
@@ -116,7 +118,7 @@ class GameObject:
         """
         return self._bind_to_object
 
-    def get_adjacent_groups(self):
+    def get_adjacent_groups(self) -> list[int]:
         """
         Возвращает идентификаторы групп соседних объектов
 
@@ -128,7 +130,7 @@ class GameObject:
             temp.append(obj.group_id)
         return temp
 
-    def get_adjacent_id(self):
+    def get_adjacent_id(self) -> list[int]:
         """
         Возвращает идентификаторы соседних объектов
 
@@ -140,7 +142,7 @@ class GameObject:
             temp.append(obj.id)
         return temp
 
-    def bind_object(self, other):
+    def bind_object(self, other: Self) -> None:
         """
         Связывает текущий объект с другим
 
@@ -150,7 +152,7 @@ class GameObject:
         self._bind_to_object.append(other)
 
     @property
-    def status(self):
+    def status(self) -> str:
         """
         Текущий статус объекта
             placed - размещен, не завершен
@@ -170,11 +172,11 @@ class GameObject:
         return self._status
 
     @status.setter
-    def status(self, new_status):
+    def status(self, new_status: str) -> None:
         self._status = new_status
 
     @property
-    def type(self):
+    def type(self) -> str:
         """
         Тип игрового поля
 

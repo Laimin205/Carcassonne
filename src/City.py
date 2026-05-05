@@ -11,5 +11,5 @@ class City(GameObject):
 
     Представляет часть города, объединяемую с другими сегментами в единую структуру
     """
-    def __repr__(self):
+    def __repr__(self) -> str:
         return "CITY~ " + super().__repr__()

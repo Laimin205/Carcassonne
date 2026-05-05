@@ -6,8 +6,8 @@ from src.TileManager import TileManager
 from src.GameObjectManager import GameObjectManager
 
 pg.init()
-TM = TileManager()
-window = Graphics()
+TM: TileManager = TileManager()
+window: Graphics = Graphics()
 
 while True:
     # 1 - обработка событий

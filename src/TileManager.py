@@ -12,6 +12,7 @@ import json
 import pygame as pg
 from random import shuffle
 
+from src.Graphics import Graphics
 from src.Tile import Tile
 from settings import TILES_PATH, TILES_NUMBER
 from src.GameObjectManager import GameObjectManager
@@ -28,21 +29,21 @@ class TileManager:
         _prev_mouse_pos (tuple[int, int]): позиция мыши при нажатии
         _grid (dict[tuple[int, int], Tile]): размещённые тайлы на поле
     """
-    def __init__(self):
+    def __init__(self) -> None:
         """
         Инициализирует менеджер тайлов
 
         Загружает спрайт-лист, подготавливает структуры хранения и создает начальный набор тайлов
         """
-        self._tiles_image = pg.image.load(TILES_PATH)
-        self._tiles = []
-        self._idx = 0
-        self._prev_mouse_pos = (0, 0)
-        self._grid = {}
+        self._tiles_image: pg.Surface = pg.image.load(TILES_PATH)
+        self._tiles: list[Tile] = []
+        self._idx: int = 0
+        self._prev_mouse_pos: tuple[int, int] = (0, 0)
+        self._grid: dict[tuple[int, int], Tile] = {}
 
         self.create_tiles()
 
-    def create_tiles(self):
+    def create_tiles(self) -> None:
         """
         Создаёт все тайлы из файла tile_data.json, и перемешивает их для игры
         Размещает начальный тайл
@@ -63,7 +64,7 @@ class TileManager:
         self.save_tile(initial_one, (0, 0))
         self._tiles.insert(0, initial_one)
 
-    def save_tile(self, tile, pos):
+    def save_tile(self, tile: Tile, pos: tuple[int, int]) -> None:
         """
         Сохраняет тайл на игровом поле
 
@@ -79,7 +80,7 @@ class TileManager:
         self._grid[pos] = tile
         self._idx += 1
 
-    def draw(self, window):
+    def draw(self, window: Graphics) -> None:
         """
         Отрисовывает все тайлы на экране
 
@@ -89,7 +90,7 @@ class TileManager:
         for tile in self._tiles:
             tile.draw(window)
 
-    def draw_current_tile(self, window):
+    def draw_current_tile(self, window: Graphics) -> None:
         """
         Отрисовывает текущий активный тайл в левом верхнем углу экрана и число оставшихся тайлов
 
@@ -107,7 +108,7 @@ class TileManager:
         text = myfont.render(str(TILES_NUMBER - self._idx), True, (255, 255, 122))
         screen.blit(text, (10, 145))
 
-    def handle_event(self, event, window):
+    def handle_event(self, event: pg.event.Event, window: Graphics) -> None:
         """
         Обрабатывает события мыши
 
@@ -133,7 +134,7 @@ class TileManager:
                 if self.is_placeable_here(self._tiles[self._idx], grid_pos):
                     self.save_tile(self._tiles[self._idx], grid_pos)
 
-    def is_placeable_here(self, cur_tile, grid_pos):
+    def is_placeable_here(self, cur_tile: Tile, grid_pos: tuple[int, int]) -> bool:
         """
         Проверяет возможность размещения тайла в указанной позиции
 

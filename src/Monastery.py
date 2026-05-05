@@ -11,5 +11,5 @@ class Monastery(GameObject):
 
     Представляет одиночный объект, завершение которого определяется наличием соседних тайлов
     """
-    def __repr__(self):
+    def __repr__(self) -> str:
         return "Monastery~ " + super().__repr__()

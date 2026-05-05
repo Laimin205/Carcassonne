@@ -10,6 +10,8 @@ GameObjectManager.py
     отслеживание завершенных стурктур
 """
 
+from src.Tile import Tile
+from src.GameObject import GameObject
 from src.Road import Road
 from src.City import City
 from src.Monastery import Monastery
@@ -33,14 +35,14 @@ class GameObjectManager:
         monasteries (set[Monastery]): множество отслеживаемых монастырей
     """
 
-    objects_list = []
-    objects_grid = {}
-    cnt = 0
-    to_be_updated = []
-    monasteries = set()
+    objects_list: list[GameObject] = []
+    objects_grid: dict[tuple[int, int], list[GameObject]] = {}
+    cnt: int = 0
+    to_be_updated: list[GameObject] = []
+    monasteries: set[GameObject] = set()
 
     @classmethod
-    def create_objects_from_tile(cls, tile):
+    def create_objects_from_tile(cls, tile: Tile) -> None:
         """
         Создаёт игровые объекты на основе тайла
 
@@ -57,7 +59,7 @@ class GameObjectManager:
         cls.bind_new_objects()
 
     @classmethod
-    def create_roads(cls, tile):
+    def create_roads(cls, tile: Tile) -> None:
         """
         Создаёт объекты дорог на основе тайла
 
@@ -70,7 +72,7 @@ class GameObjectManager:
             cls.cnt += 1
 
     @classmethod
-    def create_cities(cls, tile):
+    def create_cities(cls, tile: Tile) -> None:
         """
         Создаёт объекты городов на основе тайла
 
@@ -83,7 +85,7 @@ class GameObjectManager:
             cls.cnt += 1
 
     @classmethod
-    def create_monasteries(cls, tile):
+    def create_monasteries(cls, tile: Tile) -> None:
         """
         Создаёт объект монастыря, если он есть на тайле
 
@@ -96,7 +98,7 @@ class GameObjectManager:
             cls.cnt += 1
 
     @classmethod
-    def bind_new_objects(cls):
+    def bind_new_objects(cls) -> None:
         """
         Связывает новые объекты с соседними на поле
 
@@ -122,7 +124,7 @@ class GameObjectManager:
             cls.spread_group(obj)
 
     @classmethod
-    def spread_group(cls, obj):
+    def spread_group(cls, obj: GameObject) -> None:
         """
         Распространяет идентификатор группы на связанные объекты
 
@@ -146,7 +148,7 @@ class GameObjectManager:
             cls.spread_group(obj)
 
     @classmethod
-    def check_finished(cls):
+    def check_finished(cls) -> None:
         """
         Проверяет завершённость новых объектов
 
@@ -173,7 +175,7 @@ class GameObjectManager:
         cls.to_be_updated = []
 
     @classmethod
-    def check_monasteries(cls):
+    def check_monasteries(cls) -> None:
         """
         Проверяет завершённость всех монастырей
 
@@ -190,7 +192,7 @@ class GameObjectManager:
         cls.monasteries -= finished_ones
 
     @classmethod
-    def update_status_via_dfs(cls, obj, used):
+    def update_status_via_dfs(cls, obj: GameObject, used: dict[int, str]) -> None:
         """
         Обходит связанный компонент объектов и собирает их статусы
 
@@ -208,7 +210,7 @@ class GameObjectManager:
 
 
     @classmethod
-    def set_finished_via_dfs(cls, obj, used):
+    def set_finished_via_dfs(cls, obj: GameObject, used: set[int]) -> None:
         """
         Помечает связанный компонент объектов как завершённый
 
@@ -226,7 +228,7 @@ class GameObjectManager:
             cls.set_finished_via_dfs(adjacent_obj, used)
 
     @classmethod
-    def is_monastery_finished(cls, obj):
+    def is_monastery_finished(cls, obj: GameObject) -> bool:
         """
         Проверяет завершённость монастыря
 
