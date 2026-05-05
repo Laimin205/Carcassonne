@@ -52,6 +52,7 @@ class Tile:
         self._sides = list(data["sides"])
         self._roads = list(data["roads"])
         self._cities = list(data["cities"])
+        self._monastery = "monastery" in data
         self._status = "bag" # "bag", "hold", "placed"
 
     def draw(self, window):
@@ -155,3 +156,6 @@ class Tile:
         delta = (self._rotation // 90) * 3
         self._cities = [[(i - delta + 12) % 12 for i in obj] for obj in self._cities]
         return self._cities
+
+    def is_monastery(self):
+        return self._monastery

@@ -125,6 +125,7 @@
     "sides": ["field", "field", "field", "field"],
     "roads": [],
     "cities": [],
+    "monastery": true,
     "count": 4
   },
   {
@@ -133,6 +134,7 @@
     "sides": ["field", "field", "road", "field"],
     "roads": [[8]],
     "cities": [],
+    "monastery": true,
     "count": 2
   },
   {
