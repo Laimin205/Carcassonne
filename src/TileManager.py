@@ -62,7 +62,7 @@ class TileManager:
         self._tiles.insert(0, initial_one)
 
     def save_tile(self, tile, pos):
-        tile.set_pos(pos)
+        tile.pos = pos
         GameObjectManager.create_objects_from_tile(tile)
         self._grid[pos] = tile
         self._idx += 1
@@ -144,22 +144,22 @@ class TileManager:
         count = 0
         if (x - 1, y) in self._grid:
             count += 1
-            if cur_tile.left() != self._grid[(x - 1, y)].right():
+            if cur_tile.left != self._grid[(x - 1, y)].right:
                 return False
 
         if (x + 1, y) in self._grid:
             count += 1
-            if cur_tile.right() != self._grid[(x + 1, y)].left():
+            if cur_tile.right != self._grid[(x + 1, y)].left:
                 return False
 
         if (x, y - 1) in self._grid:
             count += 1
-            if cur_tile.up() != self._grid[(x, y - 1)].down():
+            if cur_tile.up != self._grid[(x, y - 1)].down:
                 return False
 
         if (x, y + 1) in self._grid:
             count += 1
-            if cur_tile.down() != self._grid[(x, y + 1)].up():
+            if cur_tile.down != self._grid[(x, y + 1)].up:
                 return False
 
         return count != 0

@@ -33,17 +33,27 @@ class GameObject:
         temp = self.get_adjacent_id()
         return f"id: {self._id}, status: {self._status}, group: {self._group_id}, pos: ({self._x_pos}, {self._y_pos}), connects_to: {self._connect_to_grid}, binds with: {temp}"
 
-    def get_pos(self):
+    @property
+    def pos(self):
         return self._x_pos, self._y_pos
 
-    def get_id(self):
+    @pos.setter
+    def pos(self, new_pos):
+        x, y = new_pos
+        self._x_pos = x
+        self._y_pos = y
+
+    @property
+    def id(self):
         return self._id
 
-    def get_group_id(self):
+    @property
+    def group_id(self):
         return self._group_id
 
-    def set_group_id(self, new_id):
-        self._group_id = new_id
+    @group_id.setter
+    def group_id(self, new_group_id):
+        self._group_id = new_group_id
 
     def get_grid_connection(self):
         return self._connect_to_grid
@@ -54,25 +64,28 @@ class GameObject:
     def get_adjacent_groups(self):
         temp = []
         for obj in self._bind_to_object:
-            temp.append(obj.get_group_id())
+            temp.append(obj.group_id)
         return temp
 
     def get_adjacent_id(self):
         temp = []
         for obj in self._bind_to_object:
-            temp.append(obj.get_id())
+            temp.append(obj.id)
         return temp
 
     def bind_object(self, other):
         self._bind_to_object.append(other)
 
-    def set_status(self, status = "finished"):
-        self._status = status
-
-    def get_status(self):
+    @property
+    def status(self):
         if len(self._bind_to_object) == len(self._connect_to_grid):
             self._status = "fully-connected"
         return self._status
 
-    def get_type(self):
+    @status.setter
+    def status(self, new_status):
+        self._status = new_status
+
+    @property
+    def type(self):
         return self.__class__.__name__.upper()

@@ -86,20 +86,22 @@ class Tile:
                                               scale)
         screen.blit(scaled_sprite, (x, y))
 
-    def set_pos(self, pos):
+    @property
+    def pos(self):
+        return self._x_pos, self._y_pos
+
+    @pos.setter
+    def pos(self, new_pos):
         """
         Устанавливает позицию тайла в игровой сетке и переводит его в состояние "placed"
 
         Args:
             pos (tuple[int, int]): координаты клетки в игровой сетке
         """
-        x, y = pos
+        x, y = new_pos
         self._x_pos = x
         self._y_pos = y
         self._status = "placed"
-
-    def get_pos(self):
-        return self._x_pos, self._y_pos
 
     def rotate(self):
         """
@@ -108,6 +110,7 @@ class Tile:
         self._rotation = (self._rotation + 270) % 360
         self._sides = self._sides[-1:] + self._sides[:-1]
 
+    @property
     def up(self):
         """
         Возвращает тип верхней стороны тайла
@@ -117,6 +120,7 @@ class Tile:
         """
         return self._sides[0]
 
+    @property
     def right(self):
         """
         Возвращает тип правой стороны тайла
@@ -126,6 +130,7 @@ class Tile:
         """
         return self._sides[1]
 
+    @property
     def down(self):
         """
         Возвращает тип нижней стороны тайла
@@ -135,6 +140,7 @@ class Tile:
         """
         return self._sides[2]
 
+    @property
     def left(self):
         """
         Возвращает тип левой стороны тайла

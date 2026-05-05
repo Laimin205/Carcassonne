@@ -28,21 +28,21 @@ class GameObjectManager:
 
     @classmethod
     def create_roads(cls, tile):
-        x, y = tile.get_pos()
+        x, y = tile.pos
         for connections in tile.get_roads():
             cls.to_be_updated.append(Road(cls.cnt, x, y, connections))
             cls.cnt += 1
 
     @classmethod
     def create_cities(cls, tile):
-        x, y = tile.get_pos()
+        x, y = tile.pos
         for connections in tile.get_cities():
             cls.to_be_updated.append(City(cls.cnt, x, y, connections))
             cls.cnt += 1
 
     @classmethod
     def create_monasteries(cls, tile):
-        x, y = tile.get_pos()
+        x, y = tile.pos
         if tile.is_monastery():
             cls.to_be_updated.append(Monastery(cls.cnt, x, y, []))
             cls.cnt += 1
@@ -50,7 +50,7 @@ class GameObjectManager:
     @classmethod
     def bind_new_objects(cls):
         for obj in cls.to_be_updated:
-            pos = obj.get_pos()
+            pos = obj.pos
 
             for adjacent_pos in obj.get_grid_connection():
 
@@ -76,10 +76,10 @@ class GameObjectManager:
 
         new_group_id = min(adj_groups)
 
-        if len(adj_groups) == 1 or new_group_id == obj.get_group_id():
-            obj.set_group_id(new_group_id)
+        if len(adj_groups) == 1 or new_group_id == obj.group_id:
+            obj.group_id = new_group_id
             return
-        obj.set_group_id(new_group_id)
+        obj.group_id = new_group_id
 
         for obj in obj.get_obj_binding():
             cls.spread_group(obj)
@@ -87,18 +87,18 @@ class GameObjectManager:
     @classmethod
     def check_finished(cls):
         for obj in cls.to_be_updated:
-            if obj.get_type() == "MONASTERY":
-                print(f"-------- placed {obj.get_type()}-obj №{obj.get_group_id()}")
+            if obj.type == "MONASTERY":
+                print(f"-------- placed {obj.type}-obj №{obj.group_id}")
                 cls.monasteries.add(obj)
                 continue
 
             used = {}
             cls.update_status_via_dfs(obj, used)
 
-            print(f"---- placed {obj.get_type()}-obj in group №{obj.get_group_id()} : {used}")
+            print(f"---- placed {obj.type}-obj in group №{obj.group_id} : {used}")
             if len(set(used.values())) == 1 and list(used.values())[0] == "fully-connected":
                 cls.set_finished_via_dfs(obj, set())
-                print(f"---------- finished {obj.get_type()}-group №{obj.get_group_id()} : {list(used.keys())}")
+                print(f"---------- finished {obj.type}-group №{obj.group_id} : {list(used.keys())}")
 
         cls.check_monasteries()
 
@@ -114,16 +114,16 @@ class GameObjectManager:
                 finished_ones.add(obj)
 
         for obj in finished_ones:
-            print(f"---------- finished {obj.get_type()}-obj №{obj.get_group_id()}")
+            print(f"---------- finished {obj.type}-obj №{obj.group_id}")
 
         cls.monasteries -= finished_ones
 
     @classmethod
     def update_status_via_dfs(cls, obj, used):
-        if obj.get_id() in used:
+        if obj.id in used:
             return
 
-        used[obj.get_id()] = obj.get_status()
+        used[obj.id] = obj.status
 
         for adjacent_obj in obj.get_obj_binding():
             cls.update_status_via_dfs(adjacent_obj, used)
@@ -131,17 +131,17 @@ class GameObjectManager:
 
     @classmethod
     def set_finished_via_dfs(cls, obj, used):
-        if obj.get_id() in used:
+        if obj.id in used:
             return
 
-        used.add(obj.get_id())
-        obj.set_status("finished")
+        used.add(obj.id)
+        obj.status = "finished"
 
         for adjacent_obj in obj.get_obj_binding():
             cls.set_finished_via_dfs(adjacent_obj, used)
     @classmethod
     def is_monastery_finished(cls, obj):
-        x, y = obj.get_pos()
+        x, y = obj.pos
         adjacent = [
             (x + 1, y - 1),
             (x + 1, y),
