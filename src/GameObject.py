@@ -1,13 +1,48 @@
 """
-Заготовка под дороги, города и монастыри
+GameObject.py
 
-Хранит инфу про присоединения, id, наличие человека, щита, ресурса
+Базовый класс для игровых объектов (дороги, города, монастыри, поля)
 
-
+Определяет общую структуру и поведение:
+    хранение позиции и идентификаторов
+    связи с соседними объектами
+    объединение в группы
+    отслеживание состояния объекта
 """
 
+
 class GameObject:
+    """
+    Базовый класс игрового объекта
+
+    Представляет часть структуры, которая может соединяться с другими объектами
+
+    Attributes:
+        _id (int): идентификатор объекта
+        _group_id (int): идентификатор группы
+        _x_pos (int): координата по Ox в сетке
+        _y_pos (int): координата по Oy в сетке
+        _connect_to_grid (list[(int, int)]): список клеток сетки с объектами-соседями
+        _bind_to_object (list[GameObject]): список объектов-соседей
+        _status (str): текущий статус объекта
+            - placed - размещен, не завершен
+            - fully-connected - соединен со всеми ожидаемыми соседями
+            - finished - с соседями образуют завершенную игровую структуру
+    """
+
     def __init__(self, obj_id, x_pos, y_pos, connects_to):
+        """
+        Инициализирует игровой объект
+
+        Создаёт объект с заданной позицией и формирует список соединений с соседними клетками
+
+        Args:
+            obj_id (int): уникальный идентификатор объекта
+            x_pos (int): координата по X в игровой сетке
+            y_pos (int): координата по Y в игровой сетке
+            connects_to (list[int]): список направлений соединений
+        """
+
         self._id = obj_id
         self._group_id = obj_id
         self._x_pos = x_pos
@@ -19,6 +54,14 @@ class GameObject:
         self.create_from_list(connects_to)
 
     def create_from_list(self, connects_to):
+        """
+        Формирует список соединений с соседними клетками
+
+        На основе списка сторон создаёт координаты соседних позиций
+
+        Args:
+            connects_to (list[int]): список направлений соединений
+        """
         for side in connects_to:
             if side == 2:
                 self._connect_to_grid.append((self._x_pos, self._y_pos - 1))
@@ -56,28 +99,72 @@ class GameObject:
         self._group_id = new_group_id
 
     def get_grid_connection(self):
+        """
+        Возвращает список координат, с которыми связан объект
+
+        Returns:
+            list[tuple[int, int]]: список соседних позиций
+        """
         return self._connect_to_grid
 
     def get_obj_binding(self):
+        """
+        Возвращает список связанных игровых объектов
+
+        Returns:
+            list[GameObject]: связанные объекты
+        """
         return self._bind_to_object
 
     def get_adjacent_groups(self):
+        """
+        Возвращает идентификаторы групп соседних объектов
+
+        Returns:
+            list[int]: список group_id
+        """
         temp = []
         for obj in self._bind_to_object:
             temp.append(obj.group_id)
         return temp
 
     def get_adjacent_id(self):
+        """
+        Возвращает идентификаторы соседних объектов
+
+        Returns:
+            list[int]: список id
+        """
         temp = []
         for obj in self._bind_to_object:
             temp.append(obj.id)
         return temp
 
     def bind_object(self, other):
+        """
+        Связывает текущий объект с другим
+
+        Args:
+            other (GameObject): объект для связи
+        """
         self._bind_to_object.append(other)
 
     @property
     def status(self):
+        """
+        Текущий статус объекта
+            placed - размещен, не завершен
+            fully-connected - соединен со всеми ожидаемыми соседями
+            finished - с соседями образуют завершенную игровую структуру
+
+        Автоматически обновляет статус до fully-connected, если все соединения реализованы
+
+        Returns:
+            str: статус объекта
+        """
+        if self._status != "placed":
+            return self._status
+
         if len(self._bind_to_object) == len(self._connect_to_grid):
             self._status = "fully-connected"
         return self._status
@@ -88,4 +175,10 @@ class GameObject:
 
     @property
     def type(self):
+        """
+        Тип игрового поля
+
+        Returns:
+            str: название типа в верхнем регистре
+        """
         return self.__class__.__name__.upper()

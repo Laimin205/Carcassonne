@@ -1,9 +1,13 @@
 """
-Хранит список всех сущностей
+GameObjectManager.py
 
-Объединяет их, отслеживает завершение, завершает, подсчитывает баллы
+Модуль, управляющий игровыми объектами (дороги, города, монастыри, поля)
 
-Выставление мипла?
+Содержит класс GameObjectManager, который отвечает за:
+    создание объектов на основе выставленных тайлов
+    логическое связывание объектов между собой
+    объединение объектов по связям в группы
+    отслеживание завершенных стурктур
 """
 
 from src.Road import Road
@@ -11,6 +15,24 @@ from src.City import City
 from src.Monastery import Monastery
 
 class GameObjectManager:
+    """
+    Глобальный менеджер игровых объектов
+
+    Хранит все созданные объекты и их расположение, объединяет их в группы и отслеживает их состояние
+
+    Обеспечивает:
+      создание объектов из тайлов
+      связывание соседних объектов
+      проверку завершённости структур
+
+    Attributes:
+        objects_list (list[GameObject]): список всех объектов в порядке создания
+        objects_grid (dict[tuple[int, int], GameObject])): все объекты, упорядоченные по позиции на игровом поле
+        cnt (int): глобальный индекс объектов
+        to_be_updated (list[GameObject]): список еще не обработанных за последний ход объектов
+        monasteries (set[Monastery]): множество отслеживаемых монастырей
+    """
+
     objects_list = []
     objects_grid = {}
     cnt = 0
@@ -19,6 +41,14 @@ class GameObjectManager:
 
     @classmethod
     def create_objects_from_tile(cls, tile):
+        """
+        Создаёт игровые объекты на основе тайла
+
+        Включает дороги, города и монастыри, после чего связывает новые объекты с уже существующими
+
+        Args:
+            tile (Tile): размещённый тайл
+        """
         cls.create_roads(tile)
         cls.create_cities(tile)
         cls.create_monasteries(tile)
@@ -28,6 +58,12 @@ class GameObjectManager:
 
     @classmethod
     def create_roads(cls, tile):
+        """
+        Создаёт объекты дорог на основе тайла
+
+        Args:
+            tile (Tile): тайл, содержащий дороги
+        """
         x, y = tile.pos
         for connections in tile.get_roads():
             cls.to_be_updated.append(Road(cls.cnt, x, y, connections))
@@ -35,6 +71,12 @@ class GameObjectManager:
 
     @classmethod
     def create_cities(cls, tile):
+        """
+        Создаёт объекты городов на основе тайла
+
+        Args:
+            tile (Tile): тайл, содержащий города
+        """
         x, y = tile.pos
         for connections in tile.get_cities():
             cls.to_be_updated.append(City(cls.cnt, x, y, connections))
@@ -42,6 +84,12 @@ class GameObjectManager:
 
     @classmethod
     def create_monasteries(cls, tile):
+        """
+        Создаёт объект монастыря, если он есть на тайле
+
+        Args:
+            tile (Tile): тайл
+        """
         x, y = tile.pos
         if tile.is_monastery():
             cls.to_be_updated.append(Monastery(cls.cnt, x, y, []))
@@ -49,6 +97,11 @@ class GameObjectManager:
 
     @classmethod
     def bind_new_objects(cls):
+        """
+        Связывает новые объекты с соседними на поле
+
+        Проверяет пересечения соединений и объединяет объекты в общие группы
+        """
         for obj in cls.to_be_updated:
             pos = obj.pos
 
@@ -70,6 +123,14 @@ class GameObjectManager:
 
     @classmethod
     def spread_group(cls, obj):
+        """
+        Распространяет идентификатор группы на связанные объекты
+
+        Используется для объединения нескольких групп в одну
+
+        Args:
+            obj (GameObject): начальный объект
+        """
         adj_groups = set(obj.get_adjacent_groups())
         if len(adj_groups) == 0:
             return
@@ -86,6 +147,11 @@ class GameObjectManager:
 
     @classmethod
     def check_finished(cls):
+        """
+        Проверяет завершённость новых объектов
+
+        Определяет завершённые дороги и города, а также обновляет состояние монастырей
+        """
         for obj in cls.to_be_updated:
             if obj.type == "MONASTERY":
                 print(f"-------- placed {obj.type}-obj №{obj.group_id}")
@@ -108,6 +174,11 @@ class GameObjectManager:
 
     @classmethod
     def check_monasteries(cls):
+        """
+        Проверяет завершённость всех монастырей
+
+        Удаляет завершённые монастыри из отслеживания
+        """
         finished_ones = set()
         for obj in cls.monasteries:
             if cls.is_monastery_finished(obj):
@@ -120,6 +191,13 @@ class GameObjectManager:
 
     @classmethod
     def update_status_via_dfs(cls, obj, used):
+        """
+        Обходит связанный компонент объектов и собирает их статусы
+
+        Args:
+            obj (GameObject): текущий объект
+            used (dict): словарь посещённых объектов
+        """
         if obj.id in used:
             return
 
@@ -131,6 +209,13 @@ class GameObjectManager:
 
     @classmethod
     def set_finished_via_dfs(cls, obj, used):
+        """
+        Помечает связанный компонент объектов как завершённый
+
+        Args:
+            obj (GameObject): текущий объект
+            used (set): множество посещённых объектов
+        """
         if obj.id in used:
             return
 
@@ -139,8 +224,20 @@ class GameObjectManager:
 
         for adjacent_obj in obj.get_obj_binding():
             cls.set_finished_via_dfs(adjacent_obj, used)
+
     @classmethod
     def is_monastery_finished(cls, obj):
+        """
+        Проверяет завершённость монастыря
+
+        Монастырь считается завершённым, если окружён 8 тайлами
+
+        Args:
+            obj (Monastery): объект монастыря
+
+        Returns:
+            bool: True, если монастырь завершён
+        """
         x, y = obj.pos
         adjacent = [
             (x + 1, y - 1),

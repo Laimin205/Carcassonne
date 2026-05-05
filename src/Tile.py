@@ -88,6 +88,12 @@ class Tile:
 
     @property
     def pos(self):
+        """
+        Текущая позиция объекта на игровом поле
+
+        Returns:
+            tuple[int, int]: координаты
+        """
         return self._x_pos, self._y_pos
 
     @pos.setter
@@ -151,14 +157,32 @@ class Tile:
         return self._sides[3]
 
     def get_roads(self):
+        """
+        Возвращает список дорог тайла с учётом текущего поворота
+
+        Returns:
+            list[list[int]]: список соединений дорог
+        """
         delta = (self._rotation // 90) * 3
         self._roads = [[(i - delta + 12) % 12 for i in obj] for obj in self._roads]
         return self._roads
 
     def get_cities(self):
+        """
+        Возвращает список городов тайла с учётом текущего поворота
+
+        Returns:
+            list[list[int]]: список соединений городов
+        """
         delta = (self._rotation // 90) * 3
         self._cities = [[(i - delta + 12) % 12 for i in obj] for obj in self._cities]
         return self._cities
 
     def is_monastery(self):
+        """
+        Проверяет, содержит ли тайл монастырь
+
+        Returns:
+            bool: True, если тайл является монастырём
+        """
         return self._monastery

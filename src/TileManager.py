@@ -31,6 +31,8 @@ class TileManager:
     def __init__(self):
         """
         Инициализирует менеджер тайлов
+
+        Загружает спрайт-лист, подготавливает структуры хранения и создает начальный набор тайлов
         """
         self._tiles_image = pg.image.load(TILES_PATH)
         self._tiles = []
@@ -62,6 +64,16 @@ class TileManager:
         self._tiles.insert(0, initial_one)
 
     def save_tile(self, tile, pos):
+        """
+        Сохраняет тайл на игровом поле
+
+        Устанавливает позицию тайла, создаёт связанные игровые объекты
+        и добавляет тайл в сетку
+
+        Args:
+            tile (Tile): размещаемый тайл
+            pos (tuple[int, int]): координаты клетки в сетке
+        """
         tile.pos = pos
         GameObjectManager.create_objects_from_tile(tile)
         self._grid[pos] = tile
