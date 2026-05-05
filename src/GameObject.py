@@ -53,18 +53,13 @@ class GameObject:
     def bind_object(self, other):
         self._bind_to_object.append(other)
 
-    def update_status(self):
-        if self._status != "placed":
-            print(f"{self._id} {self.get_pos()} fully_connected or finished")
-            return True
-
-        if len(self._bind_to_object) == len(self._connect_to_grid):
-            self._status = "fully_connected"
-            print(f"{self._id} {self.get_pos()} fully_connected")
-            return True
-
-        print(f"{self._id} {self.get_pos()} placed")
-        return False
-
     def set_status(self, status = "finished"):
         self._status = status
+
+    def get_status(self):
+        if len(self._bind_to_object) == len(self._connect_to_grid):
+            self._status = "fully-connected"
+        return self._status
+
+    def get_type(self):
+        return self.__class__.__name__.upper()

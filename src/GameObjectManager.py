@@ -5,7 +5,6 @@
 
 Выставление мипла?
 """
-from pygame.display import update
 
 from src.Road import Road
 
@@ -75,8 +74,16 @@ class GameObjectManager:
     @classmethod
     def check_finished(cls):
         for obj in cls.to_be_updated:
-            cls.update_status_via_dfs(obj, set())
+            used = {}
+            cls.update_status_via_dfs(obj, used)
 
+            print(f"---- checked {obj.get_type()}-group {obj.get_group_id()} : {used}")
+            if len(set(used.values())) == 1 and list(used.values())[0] == "fully-connected":
+                cls.set_finished_via_dfs(obj, set())
+                print(f"---------- finished {obj.get_type()}-group {obj.get_group_id()} : {list(used.keys())}")
+
+        if len(cls.to_be_updated) > 0:
+            print()
         cls.to_be_updated = []
 
     @classmethod
@@ -84,16 +91,10 @@ class GameObjectManager:
         if obj.get_id() in used:
             return
 
-        used.add(obj.get_id())
-        everything_is_fully_connected = obj.update_status()
+        used[obj.get_id()] = obj.get_status()
 
         for adjacent_obj in obj.get_obj_binding():
-            if not adjacent_obj.update_status():
-                everything_is_fully_connected = False
             cls.update_status_via_dfs(adjacent_obj, used)
-
-        if everything_is_fully_connected:
-            cls.set_finished_via_dfs(obj, set())
 
 
     @classmethod
@@ -102,7 +103,7 @@ class GameObjectManager:
             return
 
         used.add(obj.get_id())
-        obj.set_status()
+        obj.set_status("finished")
 
         for adjacent_obj in obj.get_obj_binding():
             cls.set_finished_via_dfs(adjacent_obj, used)
