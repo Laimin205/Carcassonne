@@ -14,6 +14,7 @@ from random import shuffle
 
 from src.Tile import Tile
 from settings import TILES_PATH, TILES_NUMBER
+from src.GameObjectManager import GameObjectManager
 
 
 class TileManager:
@@ -58,6 +59,7 @@ class TileManager:
                             'cities':[[2]]},
                            self._tiles_image)
         initial_one.set_pos((0, 0))
+        GameObjectManager.create_objects_from_tile(initial_one)
         self._grid[(0, 0)] = initial_one
         self._idx += 1
         self._tiles.insert(0, initial_one)
@@ -115,6 +117,7 @@ class TileManager:
                 grid_pos = window.get_grid_pos(event.pos)
                 if self.is_placeable_here(self._tiles[self._idx], grid_pos):
                     self._tiles[self._idx].set_pos(grid_pos)
+                    GameObjectManager.create_objects_from_tile(self._tiles[self._idx])
                     self._grid[grid_pos] = self._tiles[self._idx]
                     self._idx += 1
 

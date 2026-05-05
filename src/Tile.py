@@ -13,7 +13,6 @@ Tile.py
 import pygame as pg
 
 from settings import TILE_SIZE
-from src.GameObjectManager import GameObjectManager
 
 
 class Tile:
@@ -98,8 +97,6 @@ class Tile:
         self._x_pos = x
         self._y_pos = y
         self._status = "placed"
-        GameObjectManager.create_objects_from_tile(self)
-        GameObjectManager.bind_new_objects()
 
     def get_pos(self):
         return self._x_pos, self._y_pos

@@ -24,6 +24,8 @@ class GameObjectManager:
         cls.create_monasteries(tile)
         cls.objects_list += cls.to_be_updated
 
+        cls.bind_new_objects()
+
     @classmethod
     def create_roads(cls, tile):
         x, y = tile.get_pos()
