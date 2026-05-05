@@ -58,11 +58,14 @@ class TileManager:
                             'roads': [[5, 11]],
                             'cities':[[2]]},
                            self._tiles_image)
-        initial_one.set_pos((0, 0))
-        GameObjectManager.create_objects_from_tile(initial_one)
-        self._grid[(0, 0)] = initial_one
-        self._idx += 1
+        self.save_tile(initial_one, (0, 0))
         self._tiles.insert(0, initial_one)
+
+    def save_tile(self, tile, pos):
+        tile.set_pos(pos)
+        GameObjectManager.create_objects_from_tile(tile)
+        self._grid[pos] = tile
+        self._idx += 1
 
     def draw(self, window):
         """
@@ -116,10 +119,7 @@ class TileManager:
             if event.button == 1 and self._prev_mouse_pos == event.pos:
                 grid_pos = window.get_grid_pos(event.pos)
                 if self.is_placeable_here(self._tiles[self._idx], grid_pos):
-                    self._tiles[self._idx].set_pos(grid_pos)
-                    GameObjectManager.create_objects_from_tile(self._tiles[self._idx])
-                    self._grid[grid_pos] = self._tiles[self._idx]
-                    self._idx += 1
+                    self.save_tile(self._tiles[self._idx], grid_pos)
 
     def is_placeable_here(self, cur_tile, grid_pos):
         """
