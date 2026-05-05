@@ -32,21 +32,21 @@ class Graphics:
         _screen (pg.Surface): главное окно pygame
         _color (pg.Color): цвет фона
     """
-   def __init__(self):
+   def __init__(self) -> None:
        """
        Инициализирует графическую систему, создаёт окно pygame и устанавливает начальные параметры
        """
-       self._center_x = INIT_GLOB_X
-       self._center_y = INIT_GLOB_Y
-       self._scale = 1
-       self._prev_mouse_pos = (0, 0)
-       self._cur_shift = (0, 0)
-       self._is_shifting = False
-       self._screen = pg.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT),
+       self._center_x: int = INIT_GLOB_X
+       self._center_y: int = INIT_GLOB_Y
+       self._scale: float = 1
+       self._prev_mouse_pos: tuple[int, int] = (0, 0)
+       self._cur_shift: tuple[int, int] = (0, 0)
+       self._is_shifting: bool = False
+       self._screen: pg.Surface = pg.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT),
                                           SCREEN_FLAGS)
-       self._color = pg.Color(80, 50, 20)
+       self._color: pg.Color = pg.Color(80, 50, 20)
 
-   def get_for_draw(self):
+   def get_for_draw(self) -> tuple[pg.Surface, float, int, int]:
        """
        Возвращает параметры для отрисовки объектов
 
@@ -60,7 +60,7 @@ class Graphics:
        dx, dy = self._cur_shift
        return self._screen, self._scale, self._center_x + dx, self._center_y + dy
 
-   def get_screen(self):
+   def get_screen(self) -> pg.Surface:
        """
        Возвращает основной экран pygame
 
@@ -69,7 +69,7 @@ class Graphics:
        """
        return self._screen
 
-   def get_grid_pos(self, rel_pos):
+   def get_grid_pos(self, rel_pos: tuple[int, int]) -> tuple[int, int]:
        """
         Преобразует координаты экрана в координаты игровой сетки
 
@@ -85,7 +85,7 @@ class Graphics:
        return ((rel_x - self._center_x - dx) // scaled_size,
                (rel_y - self._center_y - dy) // scaled_size)
 
-   def change_scale(self, idx):
+   def change_scale(self, idx: int) -> None:
        """
        Изменяет масштаб отображения
 
@@ -96,7 +96,7 @@ class Graphics:
        if self._scale <= SCALE_DIFF:
            self._scale += SCALE_DIFF
 
-   def update_center(self):
+   def update_center(self) -> None:
        """
        Фиксирует текущее смещение камеры
        """
@@ -105,7 +105,7 @@ class Graphics:
        self._center_y += dy
        self._cur_shift = (0, 0)
 
-   def handle_event(self, event):
+   def handle_event(self, event: pg.event.Event) -> None:
        """
        Обрабатывает системные события
 
@@ -139,7 +139,7 @@ class Graphics:
            self.update_center()
            self._is_shifting=False
 
-   def draw(self):
+   def draw(self) -> None:
        """
        Подготавливает экран к новому кадру - заливает экран сплошным цветом
        """
