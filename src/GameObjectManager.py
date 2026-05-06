@@ -81,7 +81,7 @@ class GameObjectManager:
         """
         x, y = tile.pos
         for connections in tile.get_cities():
-            cls.to_be_updated.append(City(cls.cnt, x, y, connections))
+            cls.to_be_updated.append(City(cls.cnt, x, y, connections, tile.bonus))
             cls.cnt += 1
 
     @classmethod
@@ -166,6 +166,7 @@ class GameObjectManager:
             print(f"---- placed {obj.type}-obj in group №{obj.group_id} : {used}")
             if len(set(used.values())) == 1 and list(used.values())[0] == "fully-connected":
                 cls.set_finished_via_dfs(obj, set())
+                print(cls.count_group_points(obj, list(used.keys())), end = " <")
                 print(f"---------- finished {obj.type}-group №{obj.group_id} : {list(used.keys())}")
 
         cls.check_monasteries()
@@ -184,12 +185,19 @@ class GameObjectManager:
         finished_ones = set()
         for obj in cls.monasteries:
             if cls.is_monastery_finished(obj):
+                print(cls.count_group_points(obj, []), end = " <")
                 finished_ones.add(obj)
 
         for obj in finished_ones:
             print(f"---------- finished {obj.type}-obj №{obj.group_id}")
 
         cls.monasteries -= finished_ones
+
+    @classmethod
+    def count_group_points(cls, obj: GameObject, id_list: list[int]) -> int:
+        pos_list = [cls.objects_list[obj_id].pos for obj_id in id_list]
+        bonus_list = [cls.objects_list[obj_id].bonus for obj_id in id_list]
+        return obj.count_points(pos_list, bonus_list)
 
     @classmethod
     def update_status_via_dfs(cls, obj: GameObject, used: dict[int, str]) -> None:

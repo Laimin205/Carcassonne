@@ -52,6 +52,7 @@ class Tile:
         self._sides: list[str] = list(data["sides"])
         self._roads: list[list[int]] = list(data["roads"])
         self._cities: list[list[int]] = list(data["cities"])
+        self._bonus: int = data["bonus"] if "bonus" in data else 0
         self._monastery: bool = "monastery" in data
         self._status: str = "bag" # "bag", "hold", "placed"
 
@@ -188,3 +189,7 @@ class Tile:
             bool: True, если тайл является монастырём
         """
         return self._monastery
+
+    @property
+    def bonus(self):
+        return self._bonus
