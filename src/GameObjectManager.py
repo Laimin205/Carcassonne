@@ -165,8 +165,8 @@ class GameObjectManager:
             print(f"---- placed {obj.type}-obj in group №{obj.group_id} : {used}")
             if len(set(used.values())) == 1 and list(used.values())[0] == "fully-connected":
                 cls.set_finished_via_dfs(obj, set())
-                print(cls.count_group_points(obj, list(used.keys())), end = " <")
-                print(f"---------- finished {obj.type}-group №{obj.group_id} : {list(used.keys())}")
+                print(cls.count_group_points(obj, list(used.keys())),
+                      f"<---------- finished {obj.type}-group №{obj.group_id} : {list(used.keys())}")
 
         cls.check_monasteries()
 
@@ -184,11 +184,9 @@ class GameObjectManager:
         finished_ones = set()
         for obj in cls.monasteries:
             if cls.is_monastery_finished(obj):
-                print(cls.count_group_points(obj, []), end = " <")
+                print(cls.count_group_points(obj, []),
+                      f"<---------- finished {obj.type}-obj №{obj.group_id}")
                 finished_ones.add(obj)
-
-        for obj in finished_ones:
-            print(f"---------- finished {obj.type}-obj №{obj.group_id}")
 
         cls.monasteries -= finished_ones
 
