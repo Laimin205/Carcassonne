@@ -5,7 +5,17 @@
     "sides": ["city", "city", "road", "city"],
     "roads": [[8]],
     "cities": [[2, 5, 11]],
-    "count": 3
+    "shield": 0,
+    "count": 1
+  },
+  {
+    "asset_x": 1,
+    "asset_y": 0,
+    "sides": ["city", "city", "road", "city"],
+    "roads": [[8]],
+    "cities": [[2, 5, 11]],
+    "shield": 1,
+    "count": 2
   },
   {
     "asset_x": 3,
@@ -13,7 +23,16 @@
     "sides": ["city", "field", "field", "city"],
     "roads": [],
     "cities": [[2, 11]],
-    "count": 5
+    "count": 3
+  },
+  {
+    "asset_x": 6,
+    "asset_y": 0,
+    "sides": ["city", "field", "field", "city"],
+    "roads": [],
+    "cities": [[2, 11]],
+    "shield": 1,
+    "count": 2
   },
   {
     "asset_x": 8,
@@ -21,7 +40,16 @@
     "sides": ["city", "road", "road", "city"],
     "roads": [[5, 8]],
     "cities": [[2, 11]],
-    "count": 5
+    "count": 3
+  },
+  {
+    "asset_x": 11,
+    "asset_y": 0,
+    "sides": ["city", "road", "road", "city"],
+    "roads": [[5, 8]],
+    "cities": [[2, 11]],
+    "shield": 1,
+    "count": 2
   },
   {
     "asset_x": 13,
@@ -29,7 +57,15 @@
     "sides": ["field", "city", "field", "city"],
     "roads": [],
     "cities": [[5, 11]],
-    "count": 3
+    "count": 1
+  },
+  {
+    "asset_x": 14,
+    "asset_y": 0,
+    "sides": ["field", "city", "field", "city"],
+    "roads": [],
+    "cities": [[5, 11]],
+    "count": 2
   },
   {
     "asset_x": 1,
@@ -143,6 +179,7 @@
     "sides": ["city", "city", "city", "city"],
     "roads": [],
     "cities": [[2, 5, 8, 11]],
+    "shield": 1,
     "count": 1
   },
   {
@@ -151,6 +188,15 @@
     "sides": ["city", "city", "field", "city"],
     "roads": [],
     "cities": [[2, 5, 11]],
-    "count": 4
+    "count": 3
+  },
+  {
+    "asset_x": 4,
+    "asset_y": 4,
+    "sides": ["city", "city", "field", "city"],
+    "roads": [],
+    "cities": [[2, 5, 11]],
+    "shield": 1,
+    "count": 1
   }
 ]
