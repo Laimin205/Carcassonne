@@ -191,4 +191,14 @@ class GameObject:
         return 0
 
     def count_points(self, pos_list: list[tuple[int, int]], bonus_list: list[int]) -> int:
+        """
+        Базовый подсчёт очков объекта
+
+        Args:
+            pos_list (list[tuple[int, int]]): позиции всех сегментов объекта
+            bonus_list (list[int]): допбаллы всех сегментов
+
+        Returns:
+            int: итоговые очки
+        """
         return self._point_coef * (len(set(pos_list)) + sum(bonus_list))

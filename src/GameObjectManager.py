@@ -126,12 +126,10 @@ class GameObjectManager:
     @classmethod
     def spread_group(cls, obj: GameObject) -> None:
         """
-        Распространяет идентификатор группы на связанные объекты
-
-        Используется для объединения нескольких групп в одну
+        Рекурсивно объединяет объекты в одну группу
 
         Args:
-            obj (GameObject): начальный объект
+            obj (GameObject): объект, с которого начинается распространение группы
         """
         adj_groups = set(obj.get_adjacent_groups())
         if len(adj_groups) == 0:
@@ -150,9 +148,10 @@ class GameObjectManager:
     @classmethod
     def check_finished(cls) -> None:
         """
-        Проверяет завершённость новых объектов
+        Проверяет завершённость всех новых объектов за ход
 
-        Определяет завершённые дороги и города, а также обновляет состояние монастырей
+        Обновляет статус дорог, городов и монастырей
+        Также инициирует подсчёт очков завершённых структур
         """
         for obj in cls.to_be_updated:
             if obj.type == "MONASTERY":
@@ -195,6 +194,16 @@ class GameObjectManager:
 
     @classmethod
     def count_group_points(cls, obj: GameObject, id_list: list[int]) -> int:
+        """
+        Считает очки группы объектов
+
+        Args:
+            obj (GameObject): объект, вычисливший свою группу
+            id_list (list[int]): список идентификаторов объектов группы
+
+        Returns:
+            int: сумма очков группы
+        """
         pos_list = [cls.objects_list[obj_id].pos for obj_id in id_list]
         bonus_list = [cls.objects_list[obj_id].bonus for obj_id in id_list]
         return obj.count_points(pos_list, bonus_list)
@@ -206,7 +215,7 @@ class GameObjectManager:
 
         Args:
             obj (GameObject): текущий объект
-            used (dict): словарь посещённых объектов
+            used (dict[int, str]): посещённые объекты и их статусы
         """
         if obj.id in used:
             return
@@ -224,7 +233,7 @@ class GameObjectManager:
 
         Args:
             obj (GameObject): текущий объект
-            used (set): множество посещённых объектов
+            used (set): множество идентификаторов посещённых объектов
         """
         if obj.id in used:
             return

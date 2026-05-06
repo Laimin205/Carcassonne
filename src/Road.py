@@ -13,6 +13,15 @@ class Road(GameObject):
     """
     def __init__(self, obj_id: int, x_pos: int, y_pos: int,
                  connects_to: list[int]) -> None:
+        """
+        Инициализация дороги
+
+        Args:
+            obj_id (int): идентификатор
+            x_pos (int): координата X
+            y_pos (int): координата Y
+            connects_to (list[int]): списой идентификаторов объектов-соседей
+        """
         super().__init__(obj_id, x_pos, y_pos, connects_to)
         self._point_coef = 1
 

@@ -192,4 +192,10 @@ class Tile:
 
     @property
     def bonus(self):
+        """
+        Дополнительные баллы, если есть)
+
+        Returns:
+            int: значение бонуса или 0
+        """
         return self._bonus
