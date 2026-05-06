@@ -52,6 +52,7 @@ class GameObject:
         self._connect_to_grid: list[tuple[int, int]] = []
         self._bind_to_object: list[GameObject] = []
         self._status: str = "placed" # placed -> fully-connected -> finished
+        self._point_coef = 0
 
         self.create_from_list(connects_to)
 
@@ -184,3 +185,20 @@ class GameObject:
             str: название типа в верхнем регистре
         """
         return self.__class__.__name__.upper()
+
+    @property
+    def bonus(self):
+        return 0
+
+    def count_points(self, pos_list: list[tuple[int, int]], bonus_list: list[int]) -> int:
+        """
+        Базовый подсчёт очков объекта
+
+        Args:
+            pos_list (list[tuple[int, int]]): позиции всех сегментов объекта
+            bonus_list (list[int]): допбаллы всех сегментов
+
+        Returns:
+            int: итоговые очки
+        """
+        return self._point_coef * (len(set(pos_list)) + sum(bonus_list))

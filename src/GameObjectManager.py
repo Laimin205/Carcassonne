@@ -81,7 +81,7 @@ class GameObjectManager:
         """
         x, y = tile.pos
         for connections in tile.get_cities():
-            cls.to_be_updated.append(City(cls.cnt, x, y, connections))
+            cls.to_be_updated.append(City(cls.cnt, x, y, connections, tile.bonus))
             cls.cnt += 1
 
     @classmethod
@@ -126,12 +126,10 @@ class GameObjectManager:
     @classmethod
     def spread_group(cls, obj: GameObject) -> None:
         """
-        Распространяет идентификатор группы на связанные объекты
-
-        Используется для объединения нескольких групп в одну
+        Рекурсивно объединяет объекты в одну группу
 
         Args:
-            obj (GameObject): начальный объект
+            obj (GameObject): объект, с которого начинается распространение группы
         """
         adj_groups = set(obj.get_adjacent_groups())
         if len(adj_groups) == 0:
@@ -150,9 +148,10 @@ class GameObjectManager:
     @classmethod
     def check_finished(cls) -> None:
         """
-        Проверяет завершённость новых объектов
+        Проверяет завершённость всех новых объектов за ход
 
-        Определяет завершённые дороги и города, а также обновляет состояние монастырей
+        Обновляет статус дорог, городов и монастырей
+        Также инициирует подсчёт очков завершённых структур
         """
         for obj in cls.to_be_updated:
             if obj.type == "MONASTERY":
@@ -166,7 +165,8 @@ class GameObjectManager:
             print(f"---- placed {obj.type}-obj in group №{obj.group_id} : {used}")
             if len(set(used.values())) == 1 and list(used.values())[0] == "fully-connected":
                 cls.set_finished_via_dfs(obj, set())
-                print(f"---------- finished {obj.type}-group №{obj.group_id} : {list(used.keys())}")
+                print(cls.count_group_points(obj, list(used.keys())),
+                      f"<---------- finished {obj.type}-group №{obj.group_id} : {list(used.keys())}")
 
         cls.check_monasteries()
 
@@ -184,12 +184,27 @@ class GameObjectManager:
         finished_ones = set()
         for obj in cls.monasteries:
             if cls.is_monastery_finished(obj):
+                print(cls.count_group_points(obj, []),
+                      f"<---------- finished {obj.type}-obj №{obj.group_id}")
                 finished_ones.add(obj)
 
-        for obj in finished_ones:
-            print(f"---------- finished {obj.type}-obj №{obj.group_id}")
-
         cls.monasteries -= finished_ones
+
+    @classmethod
+    def count_group_points(cls, obj: GameObject, id_list: list[int]) -> int:
+        """
+        Считает очки группы объектов
+
+        Args:
+            obj (GameObject): объект, вычисливший свою группу
+            id_list (list[int]): список идентификаторов объектов группы
+
+        Returns:
+            int: сумма очков группы
+        """
+        pos_list = [cls.objects_list[obj_id].pos for obj_id in id_list]
+        bonus_list = [cls.objects_list[obj_id].bonus for obj_id in id_list]
+        return obj.count_points(pos_list, bonus_list)
 
     @classmethod
     def update_status_via_dfs(cls, obj: GameObject, used: dict[int, str]) -> None:
@@ -198,7 +213,7 @@ class GameObjectManager:
 
         Args:
             obj (GameObject): текущий объект
-            used (dict): словарь посещённых объектов
+            used (dict[int, str]): посещённые объекты и их статусы
         """
         if obj.id in used:
             return
@@ -216,7 +231,7 @@ class GameObjectManager:
 
         Args:
             obj (GameObject): текущий объект
-            used (set): множество посещённых объектов
+            used (set): множество идентификаторов посещённых объектов
         """
         if obj.id in used:
             return
