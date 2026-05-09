@@ -59,7 +59,9 @@ class TileManager:
         initial_one = Tile({'asset_x': 3, 'asset_y': 2,
                             'sides': ['city', 'road', 'field', 'road'],
                             'roads': [[5, 11]],
-                            'cities':[[2]]},
+                            'cities': [[2]],
+                            'fields': [[4, 12], [6, 7, 9, 10]],
+                            'borders_cities': [[2], []]},
                            self._tiles_image)
         self.save_tile(initial_one, (0, 0))
         self._tiles.insert(0, initial_one)
